@@ -115,6 +115,9 @@ main { min-width: 0; }
 sup { font-size: 0.5625rem; }
 .venue { font-size: 0.75rem; margin-top: 3px; color: var(--secondary); }
 .venue:lang(en) { font-style: italic; }
+.venue-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 3px; }
+.venue-row .venue { margin-top: 0; }
+.venue-link { font-size: 0.6875rem; font-style: normal; }
 .publication-details { margin-top: 10px; font-size: 0.75rem; }
 .publication-details summary { width: fit-content; cursor: pointer; color: var(--accent); font-size: 0.6875rem; }
 .publication-details summary::marker { font-size: 0.5625rem; }
@@ -122,29 +125,10 @@ sup { font-size: 0.5625rem; }
 .abstract-content p + p { margin-top: 12px; }
 .abstract-content .nowrap { white-space: nowrap; }
 .publication-links { margin-top: 10px; display: flex; align-items: center; gap: 18px; font-size: 0.6875rem; color: var(--muted); }
-.publication-links a { display: inline-flex; align-items: center; gap: 3px; }
-.publication-links .icon { width: 12px; height: 12px; flex-basis: 12px; }
+.publication-links a, .venue-link { display: inline-flex; align-items: center; gap: 3px; }
+.publication-links .icon, .venue-link .icon { width: 12px; height: 12px; flex-basis: 12px; }
 .patent-number { font-size: 0.6875rem; color: var(--muted); margin-top: 6px; }
 .patent-number span { margin-left: 16px; }
-.research-item h3, .experience-item h3 { font-size: 0.875rem; font-weight: 600; color: var(--ink); line-height: 1.8; }
-.research-item p, .experience-item > p { font-size: 0.8125rem; margin-top: 6px; }
-.research-item .technical-note, .experience-item .technical-note { color: var(--muted); font-size: 0.6875rem; line-height: 1.85; margin-top: 8px; }
-.experience-item { margin-bottom: 28px; }
-.item-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; }
-.date { flex-shrink: 0; font-size: 0.6875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.experience-item .experience-subtitle { color: var(--secondary); font-size: 0.6875rem; margin-top: 3px; }
-.awards-heading { border-top: 1px solid var(--line); padding-top: 27px; margin-top: 34px; }
-.awards-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
-.awards-list li { position: relative; isolation: isolate; padding-left: 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 20px; font-size: 0.8125rem; transition: color .15s ease; }
-.awards-list li::before { content: ""; width: 4px; height: 4px; background: var(--list-marker); border-radius: 50%; position: absolute; left: 0; top: .925em; transform: translateY(-50%); transition: background-color .15s ease; }
-.awards-list li::after { content: ""; position: absolute; inset: -4px -8px; z-index: -1; border: 1px solid transparent; border-radius: 4px; background: transparent; pointer-events: none; transition: background-color .15s ease, border-color .15s ease; }
-.awards-list .date { transition: color .15s ease; }
-@media screen and (hover: hover) and (pointer: fine) {
-  .awards-list li:hover { color: var(--ink); }
-  .awards-list li:hover::after { background: var(--surface); border-color: var(--line); }
-  .awards-list li:hover::before { background: var(--accent); }
-  .awards-list li:hover .date { color: var(--accent); }
-}
 .floating-actions { position: fixed; right: calc(28px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 20; display: flex; align-items: center; gap: 10px; }
 .floating-button { appearance: none; display: inline-flex; flex: 0 0 44px; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; color: var(--secondary); background: var(--page); box-shadow: 0 2px 9px var(--shadow); font: 600 0.75rem/1 var(--sans); text-decoration: none; cursor: pointer; transition: color .15s ease, background-color .15s ease; }
 .floating-actions[hidden], .floating-button[hidden] { display: none; }
@@ -159,14 +143,13 @@ sup { font-size: 0.5625rem; }
   .navigation { gap: 23px; }
   .education-item { grid-template-columns: 142px minmax(0, 1fr); gap: 13px; }
   .degree { display: block; margin: 1px 0 0; }
-  .item-heading { flex-wrap: wrap; gap: 2px 15px; }
 }
 @media (max-width: 900px) {
   html { scroll-padding-top: 128px; }
   .masthead-inner { flex-wrap: wrap; height: auto; min-height: 70px; row-gap: 8px; padding: 15px 23px; }
   .site-name { font-size: 1.3125rem; }
   .header-controls { order: 1; margin-left: auto; }
-  .navigation { order: 2; width: 100%; min-width: 0; height: 46px; gap: 0; justify-content: space-between; margin: 0 0 -15px; }
+  .navigation { order: 2; width: 100%; min-width: 0; height: 46px; gap: 24px; justify-content: flex-start; margin: 0 0 -15px; }
   .nav-link { font-size: 0.75rem; }
 }
 @media (max-width: 760px) {
@@ -200,10 +183,6 @@ sup { font-size: 0.5625rem; }
   .publication .chinese-title { font-size: 0.875rem; }
   .publication-meta { gap: 9px; }
   .status { font-size: 0.5625rem; }
-  .research-item h3, .experience-item h3 { font-size: 0.8125rem; }
-  .research-item p, .experience-item > p { font-size: 0.75rem; }
-  .awards-list li { font-size: 0.75rem; gap: 10px; }
-  .awards-list .date { font-size: 0.625rem; }
   .subsection-heading { font-size: 0.9375rem; }
   .floating-actions { right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); gap: 8px; }
 }
@@ -219,7 +198,6 @@ sup { font-size: 0.5625rem; }
   .profile-affiliation span { font-size: 0.5625rem; }
   .education-item { grid-template-columns: 110px minmax(0, 1fr); gap: 10px; }
   .education-date { font-size: 0.5625rem; }
-  .awards-list li { flex-wrap: wrap; gap: 0 10px; }
 }
 @media (max-width: 480px) {
   .education-item { grid-template-columns: minmax(0, 1fr); gap: 5px; }
@@ -236,7 +214,7 @@ sup { font-size: 0.5625rem; }
   .portrait { width: 110px; height: 145px; }
   .profile h1 { font-size: 1.5rem; }
   .section { margin-bottom: 28px; }
-  .publication, .education-item, .research-item, .experience-item { break-inside: avoid; }
+  .publication, .education-item { break-inside: avoid; }
   .section-heading h2 { font-size: 1.25rem; }
   a { color: inherit; }
 }
