@@ -28,7 +28,7 @@ const chineseTranslations = {
   "education.agriculture": "农业机械化及其自动化",
   "publications": "学术成果",
   "underReview": "审稿中",
-  "revision": "修改中",
+  "accepted": "已录用",
   "abstract": "研究摘要",
   "conference": "会议论文",
   "conference.title": "远程光电容积脉搏波描记法在生理信息监控中的应用与挑战",
