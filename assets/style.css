@@ -98,7 +98,6 @@ main { min-width: 0; }
 .degree:lang(en) { display: block; margin: 1px 0 0; }
 .education-item h4, .education-item p { overflow-wrap: break-word; }
 .education-item p { font-size: 0.75rem; line-height: 1.8; margin-top: 2px; }
-.education-item .education-note { color: var(--muted); font-size: 0.6875rem; margin-top: 1px; }
 .publication { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--line-soft); }
 .publication:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
 .publication-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 9px; font-size: 0.625rem; line-height: 1.6; }
@@ -177,7 +176,6 @@ sup { font-size: 0.5625rem; }
   .education-date { font-size: 0.625rem; }
   .education-item h4 { font-size: 0.8125rem; }
   .education-item p { font-size: 0.6875rem; }
-  .education-item .education-note { font-size: 0.625rem; }
   .degree { font-size: 0.625rem; }
   .publication h3 { font-size: 1rem; }
   .publication .chinese-title { font-size: 0.875rem; }

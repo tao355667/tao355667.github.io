@@ -19,7 +19,6 @@ const chineseTranslations = {
   "expected": "预计毕业",
   "education.bsu": "北京体育大学 <span class=\"degree\">硕士研究生</span>",
   "education.masterMajor": "电子信息（大数据技术与工程）",
-  "education.average": "均分 88.27 / 100",
   "education.nuist": "南京信息工程大学 <span class=\"degree\">第二学士学位</span>",
   "education.cs": "计算机科学与技术",
   "education.jsu": "江苏大学 <span class=\"degree\">工学学士</span>",
